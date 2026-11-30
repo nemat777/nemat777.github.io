@@ -830,7 +830,7 @@ footer a {
     text-align: left;
     background: transparent;
     border: 0;
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;
 }
 
 .experience-tab:focus-visible {
