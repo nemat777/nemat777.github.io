@@ -170,24 +170,9 @@ c3 -285 1 -337 -11 -327 -7 6 -99 57 -205 112 l-191 101 -2 1035 c-2 858 0
       />
     </svg>
   </a>
-
-  <a href="https://www.instagram.com/kiannematollahi" aria-label="Instagram" target="_blank" rel="noreferrer">
+  <a href="mailto:kiannematollahi7@gmail.com" aria-label="Email">
     <svg viewBox="0 0 24 24" aria-hidden="true" class="sidebar-social-icon">
-      <path
-        d="M7 2C4.243 2 2 4.243 2 7v10c0 2.757 2.243 5 5 5h10c2.757 0 5-2.243 5-5V7c0-2.757-2.243-5-5-5H7zm0 2h10
-           a3 3 0 0 1 3 3v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3zm5 2.5A4.5 4.5 0 1 0 16.5 11 4.505 4.505 0 0 0 12 6.5zm0 2
-           A2.5 2.5 0 1 1 9.5 11 2.503 2.503 0 0 1 12 8.5zm5.25-3.25a1.25 1.25 0 1 0 1.25 1.25 1.252 1.252 0 0 0-1.25-1.25z"
-        fill="currentColor"
-      />
-    </svg>
-  </a>
-
-  <a href="https://www.beliapp.co/app/KianNematollahi" aria-label="Beli" target="_blank" rel="noreferrer">
-    <svg viewBox="0 0 24 24" aria-hidden="true" class="sidebar-social-icon">
-      <path
-        d="M7 3a3 3 0 0 0-3 3v15l8-4.5L20 21V6a3 3 0 0 0-3-3H7z"
-        fill="currentColor"
-      />
+      <path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4.2-8 5-8-5V6l8 5 8-5v2.2z" fill="currentColor"/>
     </svg>
   </a>
 </div>
@@ -244,7 +229,7 @@ c3 -285 1 -337 -11 -327 -7 6 -99 57 -205 112 l-191 101 -2 1035 c-2 858 0
             </div>
             <div class="about-photo">
               <div class="about-photo-inner">
-                <img class="about-photo-img" src="/assets/images/profile.jpg" alt="Photo of Kian Nematollahi">
+                <img class="about-photo-img" src="/assets/images/profile.jpg" alt="Photo of Kian Nematollahi" width="600" height="600">
               </div>
             </div>
           </div>
@@ -433,13 +418,11 @@ c3 -285 1 -337 -11 -327 -7 6 -99 57 -205 112 l-191 101 -2 1035 c-2 858 0
     <div class="project-label">Featured Project</div>
     <h3 class="project-title">Home Automation Server · Self‑Hosted “Jarvis”</h3>
     <div class="project-description">
-      My home automation server is a self‑hosted control hub that unifies lights, devices, media,
-      and documents. It brings together a home automation platform, integrations with major voice
-      assistants, and a local LLM “Jarvis” that lets me trigger routines and media with natural‑language
-      commands. This widget surfaces automations, integrations, and system status in a compact,
-      portfolio‑friendly layout. Beyond running my home, this project is my sandbox for learning
-      event‑driven systems, observability, and failure handling — the same skills that show up when
-      debugging flaky workflows or supporting production environments.
+      My home automation server is a Docker-based hub that ties together lights, devices, media,
+      and documents across 4 rooms and 18 devices. It runs 12 automations, including Movie Night,
+      Good Morning, Leaving Home, and Study Mode, and works with two voice assistants. I’m now
+      building a local LLM assistant (“Jarvis”) so I can trigger routines with plain-language
+      commands. It’s my sandbox for event-driven systems, logging, and handling failures gracefully.
     </div>
     <div class="project-tags">
       <span>Home Automation</span>
@@ -521,8 +504,9 @@ c3 -285 1 -337 -11 -327 -7 6 -99 57 -205 112 l-191 101 -2 1035 c-2 858 0
             <p class="archive-intro">
               A non‑exhaustive list of things I’ve worked on over the years.
             </p>
-            <table class="archive-table">
-              <thead>
+            <div class="table-scroll">
+              <table class="archive-table">
+                <thead>
                 <tr>
                   <th>Year</th>
                   <th>Project</th>
@@ -530,38 +514,39 @@ c3 -285 1 -337 -11 -327 -7 6 -99 57 -205 112 l-191 101 -2 1035 c-2 858 0
                   <th>Built with</th>
                   <th>Link</th>
                 </tr>
-              </thead>
-              <tbody>
-              <tr>
-                <td>2025</td>
-                <td class="archive-title">Portfolio Site <span>Web</span></td>
-                <td>Personal</td>
-                <td>HTML · CSS · JavaScript · GitHub Pages</td>
-                <td><a href="https://github.com/nemat777/nemat777.github.io" target="_blank" rel="noreferrer">GitHub</a></td>
-              </tr>
-              <tr>
-                <td>2024</td>
-                <td class="archive-title">Clinic Automation Tools <span>Tools</span></td>
-                <td>Reserve Dermatology</td>
-                <td>Java · Python · Excel</td>
-                <td>—</td>
-              </tr>
-              <tr>
-                <td>2024</td>
-                <td class="archive-title">Jarvis Home Automation <span>Home Lab</span></td>
-                <td>Personal</td>
-                <td>Docker · Self-hosted LLM · Python</td>
-                <td><a href="#projects">Above</a></td>
-              </tr>
-              <tr>
-                <td>2022</td>
-                <td class="archive-title">DorinaServer <span>Home Lab</span></td>
-                <td>Personal</td>
-                <td>TrueNAS SCALE · ZFS · Plex · Jellyfin</td>
-                <td><a href="#projects">Above</a></td>
-              </tr>
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                <tr>
+                  <td>2025</td>
+                  <td class="archive-title">Portfolio Site <span>Web</span></td>
+                  <td>Personal</td>
+                  <td>HTML · CSS · JavaScript · GitHub Pages</td>
+                  <td><a href="https://github.com/nemat777/nemat777.github.io" target="_blank" rel="noreferrer">GitHub</a></td>
+                </tr>
+                <tr>
+                  <td>2024</td>
+                  <td class="archive-title">Clinic Automation Tools <span>Tools</span></td>
+                  <td>Reserve Dermatology</td>
+                  <td>Java · Python · Excel</td>
+                  <td>—</td>
+                </tr>
+                <tr>
+                  <td>2024</td>
+                  <td class="archive-title">Jarvis Home Automation <span>Home Lab</span></td>
+                  <td>Personal</td>
+                  <td>Docker · Self-hosted LLM · Python</td>
+                  <td><a href="#projects">Above</a></td>
+                </tr>
+                <tr>
+                  <td>2022</td>
+                  <td class="archive-title">DorinaServer <span>Home Lab</span></td>
+                  <td>Personal</td>
+                  <td>TrueNAS SCALE · ZFS · Plex · Jellyfin</td>
+                  <td><a href="#projects">Above</a></td>
+                </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
         </section>
 
@@ -576,11 +561,23 @@ c3 -285 1 -337 -11 -327 -7 6 -99 57 -205 112 l-191 101 -2 1035 c-2 858 0
               problems. Whether you have a specific role in mind or just want to say hi, my inbox is open.
             </p>
             <a class="contact-cta" href="mailto:kiannematollahi7@gmail.com">Say hello</a>
+            <ul class="contact-links">
+              <li><a href="mailto:kiannematollahi7@gmail.com">kiannematollahi7@gmail.com</a></li>
+              <li><a href="https://www.linkedin.com/in/kian-nematollahi" target="_blank" rel="noreferrer">LinkedIn</a></li>
+              <li><a href="/assets/resume.pdf" target="_blank" rel="noreferrer">Résumé</a></li>
+            </ul>
           </div>
         </section>
 
         <footer>
-          <div>Built by Kian Nematollahi</div>
+          <div>Designed &amp; built by Kian Nematollahi · 2026</div>
+          <div class="footer-links">
+            <a href="https://github.com/nemat777/nemat777.github.io" target="_blank" rel="noreferrer">View source</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.instagram.com/kiannematollahi" target="_blank" rel="noreferrer">Instagram</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://www.beliapp.co/app/KianNematollahi" target="_blank" rel="noreferrer">Beli</a>
+          </div>
         </footer>
       </div>
     </div>
