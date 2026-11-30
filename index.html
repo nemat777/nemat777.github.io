@@ -469,90 +469,142 @@ c3 -285 1 -337 -11 -327 -7 6 -99 57 -205 112 l-191 101 -2 1035 c-2 858 0
             </article>
 
             <!-- Jarvis -->
-           <article class="project-card">
-  <div class="project-meta">
-    <div class="project-label">Featured Project</div>
-    <h3 class="project-title">Home Automation Server · Self‑Hosted “Jarvis”</h3>
-    <div class="project-description">
-      My home automation server is a Docker-based hub that ties together lights, devices, media,
-      and documents across 4 rooms and 18 devices. It runs 12 automations, including Movie Night,
-      Good Morning, Leaving Home, and Study Mode, and works with two voice assistants. I’m now
-      building a local LLM assistant (“Jarvis”) so I can trigger routines with plain-language
-      commands. It’s my sandbox for event-driven systems, logging, and handling failures gracefully.
-    </div>
-    <div class="project-tags">
-      <span>Home Automation</span>
-      <span>Self‑Hosted LLM</span>
-      <span>Python / Java Scripts</span>
-      <span>Docker</span>
-      <span>Home Lab</span>
-    </div>
-  </div>
-  <div class="project-thumb">
-    <div class="project-thumb-inner">
-      <div class="media-status-card">
-        <div class="media-status-header">
-          <div class="media-status-title">
-            Home Automation Server · Self‑Hosted “Jarvis” v1.0
-          </div>
-          <div class="media-status-chip media-status-chip--healthy">
-            Automations · STABLE · 4 rooms covered
-          </div>
-        </div>
+            <article class="project-card">
+              <div class="project-meta">
+                <div class="project-label">Featured Project</div>
+                <h3 class="project-title">Home Automation Server · Self‑Hosted “Jarvis”</h3>
+                <div class="project-description">
+                  My home automation server is a self-hosted Home Assistant hub that ties together lights,
+                  devices, media, and documents across the house. It runs routines like Movie Night, Good
+                  Morning, Leaving Home, and Study Mode, and works with two voice assistants. I’m now
+                  building a local LLM assistant (“Jarvis”) so I can trigger routines with plain-language
+                  commands. The stats in this card sync daily from the hub itself. It’s my sandbox for
+                  event-driven systems, logging, and handling failures gracefully.
+                </div>
+                <div class="project-tags">
+                  <span>Home Assistant</span>
+                  <span>Self‑Hosted LLM</span>
+                  <span>Python / Java Scripts</span>
+                  <span>Docker</span>
+                  <span>Home Lab</span>
+                </div>
+              </div>
+              <div class="project-thumb">
+                <div class="project-thumb-inner">
+                  <div class="media-status-card" id="jarvis-widget">
+                    <div class="media-status-header">
+                      <div class="media-status-title">
+                        Self‑Hosted “Jarvis” · Home Assistant
+                        <span data-stat="jarvis.version">2026.11.2</span>
+                      </div>
+                      <div class="media-status-chip media-status-chip--healthy" id="jarvis-chip">
+                        Hub · <span id="jarvis-status">ONLINE</span> ·
+                        <span data-stat="jarvis.rooms">12</span> rooms covered
+                      </div>
+                    </div>
 
-        <div class="media-status-grid">
-          <div class="media-status-item">
-            <div class="media-status-label">Routines &amp; Coverage</div>
-            <div class="media-status-value">
-              Movie Night · Good Morning · Leaving Home · Study Mode
-            </div>
-            <div class="media-status-sub">
-              <strong>12</strong> automations · <strong>4</strong> rooms · <strong>18</strong> devices
-            </div>
-          </div>
+                    <div class="media-status-grid">
+                      <div class="media-status-item">
+                        <div class="media-status-label">Routines &amp; Coverage</div>
+                        <div class="media-status-value">
+                          Movie Night · Good Morning · Leaving Home · Study Mode
+                        </div>
+                        <div class="media-status-sub">
+                          <strong data-stat="jarvis.automations">7</strong> automations ·
+                          <strong data-stat="jarvis.rooms">12</strong> rooms ·
+                          <strong data-stat="jarvis.devices">48</strong> devices
+                        </div>
+                      </div>
 
-          <div class="media-status-item">
-            <div class="media-status-label">System &amp; Network</div>
-            <div class="media-status-value" id="jarvis-uptime">
-              0&nbsp;days uptime
-            </div>
-            <div class="media-status-sub">
-              4‑core CPU · 8&nbsp;GiB RAM · Docker
-            </div>
-          </div>
+                      <div class="media-status-item">
+                        <div class="media-status-label">System &amp; Network</div>
+                        <div class="media-status-value" id="jarvis-uptime">
+                          Online
+                        </div>
+                        <div class="media-status-sub">
+                          4‑core CPU · 8&nbsp;GiB RAM · hosted on DorinaServer
+                        </div>
+                      </div>
 
-          <div class="media-status-item">
-            <div class="media-status-label">Assistants &amp; Integrations</div>
-            <div class="media-status-value">
-              2 voice assistants · Media server · Document server
-            </div>
-            <div class="media-status-sub">
-              Local LLM “Jarvis” for natural‑language control
-            </div>
-          </div>
+                      <div class="media-status-item">
+                        <div class="media-status-label">Assistants &amp; Integrations</div>
+                        <div class="media-status-value">
+                          2 voice assistants · Media server · Document server
+                        </div>
+                        <div class="media-status-sub">
+                          Local LLM “Jarvis” for natural‑language control
+                        </div>
+                      </div>
 
-          <div class="media-status-item">
-            <div class="media-status-label">Stack</div>
-            <div class="media-status-tags">
-              <span>Home Automation</span>
-              <span>Self‑Hosted LLM</span>
-              <span>Python / Java</span>
-              <span>Docker</span>
-            </div>
-          </div>
-        </div>
+                      <div class="media-status-item">
+                        <div class="media-status-label">Stack</div>
+                        <div class="media-status-tags">
+                          <span>Home Assistant</span>
+                          <span>Self‑Hosted LLM</span>
+                          <span>Python / Java</span>
+                          <span>Docker</span>
+                        </div>
+                      </div>
+                    </div>
 
-        <div class="media-status-footer">
-          <div class="media-status-note">
-            This static snapshot mirrors my real home automation setup: a self‑hosted control
-            hub that unifies lights, devices, media, and documents, and layers a local
-            LLM “Jarvis” on top for natural‑language automations.
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</article>
+                    <div class="media-status-footer">
+                      <div class="media-status-note" data-stat="updated-ago">
+                        Snapshot of my real home automation setup. Live stats sync daily from the hub.
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <script>
+                (() => {
+                  const root = document.getElementById("jarvis-widget");
+                  const chip = document.getElementById("jarvis-chip");
+                  const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+                  const fmt = (v) => (typeof v === "number" ? v.toLocaleString() : v);
+
+                  function timeAgo(iso) {
+                    const mins = Math.round((Date.now() - new Date(iso)) / 60000);
+                    const when = mins < 60 ? `${mins}m`
+                            : mins < 2880 ? `${Math.round(mins / 60)}h`
+                                    : `${Math.round(mins / 1440)}d`;
+                    return `Live stats from my Home Assistant hub · updated ${when} ago`;
+                  }
+
+                  fetch("data/dorina.json", { cache: "no-store" })
+                          .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+                          .then((s) => {
+                            const j = s.jarvis;
+
+                            // No jarvis section means Home Assistant didn't answer on the last sync
+                            if (!j) {
+                              document.getElementById("jarvis-status").textContent = "UNREACHABLE";
+                              chip.classList.remove("media-status-chip--healthy");
+                              chip.classList.add("media-status-chip--degraded");
+                              return;
+                            }
+
+                            root.querySelectorAll("[data-stat]").forEach((el) => {
+                              const key = el.dataset.stat;
+                              if (key === "updated-ago") {
+                                el.textContent = timeAgo(s.updated);
+                                el.title = new Date(s.updated).toLocaleString();
+                              } else {
+                                const v = get(s, key);
+                                if (v !== undefined && v !== null) el.textContent = fmt(v);
+                              }
+                            });
+
+                            if (j.uptime_days != null) {
+                              document.getElementById("jarvis-uptime").innerHTML =
+                                      j.uptime_days < 1 ? "Up less than a day"
+                                              : `${j.uptime_days.toLocaleString()}&nbsp;days uptime`;
+                            }
+                          })
+                          .catch(() => { /* keep the hardcoded snapshot */ });
+                })();
+              </script>
+            </article>
           </div>
 
           <!-- Archive inside Projects -->
