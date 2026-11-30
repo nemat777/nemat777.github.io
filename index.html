@@ -309,7 +309,7 @@ c3 -285 1 -337 -11 -327 -7 6 -99 57 -205 112 l-191 101 -2 1035 c-2 858 0
                     servers, treating it as a sandbox for learning systems, networking, and automation.
                   </li>
                   <li>
-                    Run a self-hosted media server (TrueNAS SCALE, ZFS, Plex/Jellyfin) and monitor disk
+                    Run a self-hosted media server (TrueNAS SCALE, ZFS, Plex) and monitor disk
                     health, storage pools, and uptime.
                   </li>
                   <li>
@@ -338,78 +338,134 @@ c3 -285 1 -337 -11 -327 -7 6 -99 57 -205 112 l-191 101 -2 1035 c-2 858 0
                 <div class="project-label">Featured Project</div>
                 <h3 class="project-title">DorinaServer · Home Lab Media Server</h3>
                 <div class="project-description">
-                  DorinaServer is my home lab media server: TrueNAS SCALE on an AMD Ryzen 5 2600, with four
-                  drives in a ZFS pool that can survive a disk failure. It streams a library of 800+ movies,
-                  900+ episodes, and 2,600+ songs to every device in the house through Plex and Jellyfin.
-                  Running it every day is how I learned storage, networking, monitoring, and how to recover
-                  when something breaks.
+                  DorinaServer is my home lab media server: TrueNAS SCALE on an Intel Core i5-4460 with
+                  two ZFS pools, a 24 TB primary drive and an older four-drive RAIDZ1 pool that can survive
+                  a disk failure. It streams 800+ movies, 8,000+ episodes, and 1,300+ songs to every device
+                  in the house through Plex. The stats in this card update daily, pulled straight from the
+                  server. Running it every day is how I learned storage, networking, monitoring, and how to
+                  recover when something breaks.
                 </div>
                 <div class="project-tags">
                   <span>TrueNAS SCALE</span>
                   <span>ZFS</span>
                   <span>Plex</span>
-                  <span>Jellyfin</span>
+                  <span>Python</span>
                   <span>Home Lab</span>
                 </div>
               </div>
               <div class="project-thumb">
                 <div class="project-thumb-inner">
-                  <div class="media-status-card">
+                  <div class="media-status-card" id="dorina-widget">
                     <div class="media-status-header">
                       <div class="media-status-title">
-                        DorinaServer · TrueNAS SCALE ElectricEel&nbsp;24.10.2.4
+                        <span data-stat="hostname">Dorina-Server</span> · TrueNAS SCALE
+                        <span data-stat="version">25.10.7</span>
                       </div>
-                      <div class="media-status-chip media-status-chip--healthy">
-                        Pool: HDDs · HEALTHY · 1 disk fault‑tolerant
+                      <div class="media-status-chip media-status-chip--healthy" id="dorina-chip">
+                        Pools · <span data-stat="pools-status">ONLINE</span> ·
+                        <span data-stat="disks-total">5</span> disks
                       </div>
                     </div>
 
                     <div class="media-status-grid">
                       <div class="media-status-item">
                         <div class="media-status-label">HDDs Pool</div>
-                        <div class="media-status-value">3.19&nbsp;TiB / 10.68&nbsp;TiB</div>
-                        <div class="media-status-sub">Free: 7.49&nbsp;TiB · 4 disks · ZFS</div>
+                        <div class="media-status-value">
+                          <span data-stat="pools.HDDs.used_tib">12.41</span>&nbsp;TiB /
+                          <span data-stat="pools.HDDs.total_tib">24.83</span>&nbsp;TiB
+                        </div>
+                        <div class="media-status-sub">
+                          Free <span data-stat="pools.HDDs.free_tib">12.42</span>&nbsp;TiB ·
+                          <span data-stat="pools.HDDs.disks">1</span> disk · ZFS
+                        </div>
                       </div>
 
-<div class="media-status-item">
-  <div class="media-status-label">System &amp; Network</div>
-  <div class="media-status-value">
-    <span id="dorina-uptime">913&nbsp;days uptime</span>
-  </div>
-  <div class="media-status-sub">
-    AMD Ryzen 5&nbsp;2600 · 15.5&nbsp;GiB RAM
-  </div>
-</div>
+                      <div class="media-status-item">
+                        <div class="media-status-label">old_HDDs Pool</div>
+                        <div class="media-status-value">
+                          <span data-stat="pools.old_HDDs.used_tib">3.48</span>&nbsp;TiB /
+                          <span data-stat="pools.old_HDDs.total_tib">10.64</span>&nbsp;TiB
+                        </div>
+                        <div class="media-status-sub">
+                          <span data-stat="pools.old_HDDs.disks">4</span> disks · RAIDZ1 ·
+                          <span data-stat="pools.old_HDDs.fault_tolerance">1</span> disk fault‑tolerant
+                        </div>
+                      </div>
 
+                      <div class="media-status-item">
+                        <div class="media-status-label">System &amp; Network</div>
+                        <div class="media-status-value">
+                          <span data-stat="uptime_days">42</span>&nbsp;days uptime
+                        </div>
+                        <div class="media-status-sub">
+                          <span data-stat="cpu">Intel Core i5-4460</span> ·
+                          <span data-stat="ram_gib">15.5</span>&nbsp;GiB RAM
+                        </div>
+                      </div>
 
                       <div class="media-status-item">
                         <div class="media-status-label">Library</div>
                         <div class="media-status-value">
-                          823&nbsp;movies · 913&nbsp;episodes · 2678&nbsp;songs
+                          <span data-stat="movies">816</span> movies ·
+                          <span data-stat="episodes">8,474</span> episodes ·
+                          <span data-stat="songs">1,388</span> songs
                         </div>
-                        <div class="media-status-sub">Tracked across Plex/Jellyfin libraries</div>
-                      </div>
-
-                      <div class="media-status-item">
-                        <div class="media-status-label">Media Stack</div>
-                        <div class="media-status-tags">
-                          <span>Plex</span>
-                          <span>Jellyfin</span>
-                          <span>TrueNAS SCALE</span>
-                          <span>ZFS</span>
-                        </div>
+                        <div class="media-status-sub">Tracked across Plex libraries</div>
                       </div>
                     </div>
 
                     <div class="media-status-footer">
-                      <div class="media-status-note">
-                        This static snapshot mirrors my real home lab: TrueNAS SCALE with ZFS storage and
-                        streaming via Plex and Jellyfin.
+                      <div class="media-status-note" data-stat="updated-ago">
+                        Snapshot of my real home lab. Live stats sync daily from the server.
                       </div>
                     </div>
                   </div>
                 </div>
               </div>
+
+              <script>
+                (() => {
+                  const root = document.getElementById("dorina-widget");
+                  const chip = document.getElementById("dorina-chip");
+                  const get = (obj, path) => path.split(".").reduce((o, k) => (o == null ? o : o[k]), obj);
+                  const fmt = (v) => (typeof v === "number" ? v.toLocaleString() : v);
+
+                  function timeAgo(iso) {
+                    const mins = Math.round((Date.now() - new Date(iso)) / 60000);
+                    if (mins < 60) return `Live stats from my TrueNAS server · updated ${mins}m ago`;
+                    const hrs = Math.round(mins / 60);
+                    if (hrs < 48) return `Live stats from my TrueNAS server · updated ${hrs}h ago`;
+                    return `Live stats from my TrueNAS server · updated ${Math.round(hrs / 24)}d ago`;
+                  }
+
+                  fetch("data/dorina.json", { cache: "no-store" })
+                          .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+                          .then((s) => {
+                            const pools = Object.values(s.pools || {});
+                            const allOnline = pools.length > 0 && pools.every((p) => p.status === "ONLINE");
+                            const worst = pools.find((p) => p.status !== "ONLINE");
+
+                            root.querySelectorAll("[data-stat]").forEach((el) => {
+                              const key = el.dataset.stat;
+                              if (key === "updated-ago") {
+                                el.textContent = timeAgo(s.updated);
+                                el.title = new Date(s.updated).toLocaleString();
+                              } else if (key === "pools-status") {
+                                el.textContent = allOnline ? "ONLINE" : (worst ? worst.status : "UNKNOWN");
+                              } else if (key === "disks-total") {
+                                el.textContent = pools.reduce((n, p) => n + p.disks, 0);
+                              } else {
+                                const v = get(s, key);
+                                if (v !== undefined) el.textContent = fmt(v);
+                              }
+                            });
+
+                            chip.classList.toggle("media-status-chip--healthy", allOnline);
+                            chip.classList.toggle("media-status-chip--degraded", !allOnline);
+                          })
+                          .catch(() => { /* keep the hardcoded snapshot */ });
+                })();
+              </script>
             </article>
 
             <!-- Jarvis -->
@@ -541,7 +597,7 @@ c3 -285 1 -337 -11 -327 -7 6 -99 57 -205 112 l-191 101 -2 1035 c-2 858 0
                   <td>2022</td>
                   <td class="archive-title">DorinaServer <span>Home Lab</span></td>
                   <td>Personal</td>
-                  <td>TrueNAS SCALE · ZFS · Plex · Jellyfin</td>
+                  <td>TrueNAS SCALE · ZFS · Plex · Python</td>
                   <td><a href="#projects">Above</a></td>
                 </tr>
                 </tbody>
