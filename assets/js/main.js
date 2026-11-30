@@ -1,14 +1,3 @@
-// KN preloader: wait for page load, then hide after animation finishes
-window.addEventListener('load', function () {
-    const preloader = document.getElementById('preloader');
-    if (!preloader) return;
-
-    // animation total ~2.5s; wait a bit longer to be safe
-    setTimeout(function () {
-        preloader.classList.add('preloader-done');
-    }, 2600);
-});
-
 // Experience tabs: switch panels when clicking sidebar items
 (function () {
     const tabs = document.querySelectorAll('.experience-tab');
