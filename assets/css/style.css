@@ -23,7 +23,7 @@ body {
     padding: 0;
     background-color: var(--bg);
     color: var(--text);
-    font-family: var(--sans);
+    font-family: var(--sans), sans-serif;;
     line-height: 1.6;
 }
 
@@ -75,7 +75,7 @@ main {
 
 .sidebar-name span {
     display: block;
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.85rem;
     color: var(--accent);
     margin-bottom: 0.35rem;
@@ -95,7 +95,7 @@ main {
 }
 
 .sidebar-nav a {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.8rem;
     color: var(--muted);
 }
@@ -172,7 +172,7 @@ section {
 }
 
 .section-title span {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     color: var(--accent);
     font-size: 0.9rem;
     margin-right: 0.5rem;
@@ -195,7 +195,7 @@ section {
 }
 
 .hero-subtitle {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     color: var(--accent);
     font-size: 0.9rem;
     margin-bottom: 1rem;
@@ -225,7 +225,7 @@ section {
     padding: 0.85rem 1.5rem;
     border-radius: 4px;
     border: 1px solid var(--accent);
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.85rem;
     color: var(--accent);
     background: transparent;
@@ -260,7 +260,7 @@ section {
 }
 
 .about-list li {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.8rem;
     margin-bottom: 0.4rem;
     color: var(--muted);
@@ -301,7 +301,7 @@ section {
     display: flex;
     align-items: center;
     justify-content: center;
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     color: var(--muted);
     font-size: 0.8rem;
 }
@@ -322,7 +322,7 @@ section {
     position: relative;
     padding: 0.6rem 1.25rem;
     cursor: pointer;
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.8rem;
     color: var(--muted);
 }
@@ -365,7 +365,7 @@ section {
 }
 
 .experience-meta {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.75rem;
     margin-bottom: 1rem;
     color: var(--muted);
@@ -413,7 +413,7 @@ section {
 }
 
 .project-label {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.75rem;
     color: var(--accent);
     margin-bottom: 0.4rem;
@@ -437,7 +437,7 @@ section {
     display: flex;
     flex-wrap: wrap;
     gap: 0.5rem 1rem;
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.7rem;
     color: var(--muted);
     margin-bottom: 0.75rem;
@@ -493,13 +493,13 @@ section {
 }
 
 .media-status-title {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.8rem;
     color: var(--text);
 }
 
 .media-status-chip {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.7rem;
     padding: 0.25rem 0.6rem;
     border-radius: 999px;
@@ -529,7 +529,7 @@ section {
 }
 
 .media-status-label {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.7rem;
     text-transform: uppercase;
     letter-spacing: 0.06em;
@@ -556,7 +556,7 @@ section {
 }
 
 .media-status-tags span {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.7rem;
     padding: 0.15rem 0.45rem;
     border-radius: 999px;
@@ -597,7 +597,7 @@ section {
 }
 
 .archive-table th {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.75rem;
     color: var(--muted);
 }
@@ -612,7 +612,7 @@ section {
 
 .archive-title span {
     color: var(--muted);
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.7rem;
     margin-left: 0.35rem;
 }
@@ -626,7 +626,7 @@ section {
 }
 
 .contact-kicker {
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.85rem;
     color: var(--accent);
     margin-bottom: 0.5rem;
@@ -648,7 +648,7 @@ section {
     padding: 0.9rem 1.6rem;
     border-radius: 4px;
     border: 1px solid var(--accent);
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.85rem;
     color: var(--accent);
     background: transparent;
@@ -662,7 +662,7 @@ section {
 footer {
     margin-top: 4rem;
     text-align: center;
-    font-family: var(--mono);
+    font-family: var(--mono), monospace;;
     font-size: 0.7rem;
     color: var(--muted);
 }
