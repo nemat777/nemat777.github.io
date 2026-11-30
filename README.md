@@ -6,7 +6,7 @@ It's a single-page site with sections for About, Experience, Projects, and Conta
 featured cards for two home lab projects: **DorinaServer**, a TrueNAS SCALE media server,
 and a self-hosted home automation server with a local LLM assistant ("Jarvis").
 
-![Screenshot of the portfolio homepage](assets/images/screenshot.png)
+<!--![Screenshot of the portfolio homepage](assets/images/screenshot.png) -->
 
 ## Built with
 
