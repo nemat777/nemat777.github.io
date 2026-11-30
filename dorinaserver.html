@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DorinaServer Case Study | Kian Nematollahi</title>
+    <meta name="description" content="How I built and run DorinaServer, a TrueNAS SCALE home lab media server with ZFS storage.">
+    <link rel="icon" href="/favicon.ico" sizes="any">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+<div class="cursor-light" aria-hidden="true"></div>
+
+<main class="case-study">
+    <a class="case-back" href="/#projects">← Back to projects</a>
+
+    <!-- Hero -->
+    <header class="case-hero">
+        <div class="case-hero-text">
+            <p class="case-kicker">Case Study · Home Lab</p>
+            <h1 class="case-title">DorinaServer</h1>
+            <p class="case-lede">
+                A self-hosted media server I built and have run continuously since 2022, and the place
+                where I learned storage, networking, and how to keep a system healthy over the long haul.
+            </p>
+            <div class="project-tags case-tags">
+                <span>TrueNAS SCALE</span>
+                <span>ZFS</span>
+                <span>Plex</span>
+                <span>Jellyfin</span>
+                <span>Home Lab</span>
+            </div>
+        </div>
+
+        <div class="media-status-card case-widget">
+            <div class="media-status-header">
+                <div class="media-status-title">DorinaServer · TrueNAS SCALE 24.10</div>
+                <div class="media-status-chip media-status-chip--healthy">HEALTHY · 1 disk fault‑tolerant</div>
+            </div>
+            <div class="media-status-grid">
+                <div class="media-status-item">
+                    <div class="media-status-label">HDDs Pool</div>
+                    <div class="media-status-value">3.19&nbsp;TiB / 10.68&nbsp;TiB</div>
+                    <div class="media-status-sub">4 disks · ZFS</div>
+                </div>
+                <div class="media-status-item">
+                    <div class="media-status-label">System</div>
+                    <div class="media-status-value"><span id="dorina-uptime">— days uptime</span></div>
+                    <div class="media-status-sub">Ryzen 5&nbsp;2600 · 15.5&nbsp;GiB RAM</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- At a glance -->
+    <dl class="case-facts">
+        <div><dt>Role</dt><dd>Designer, builder, sole admin</dd></div>
+        <div><dt>Timeline</dt><dd>2022 – present</dd></div>
+        <div><dt>Platform</dt><dd>TrueNAS SCALE 24.10</dd></div>
+        <div><dt>Storage</dt><dd>4-drive ZFS pool</dd></div>
+    </dl>
+
+    <!-- 01. Problem -->
+    <section class="case-section">
+        <h2 class="section-title"><span>01.</span>The problem</h2>
+        <p>
+            I wanted to learn how servers really work, beyond tutorials: how storage is laid out, how
+            services talk to each other over a network, and what it takes to keep a machine running
+            reliably for years. A media server gave me a real project with real stakes, because my
+            whole library would live on it, and I'd notice right away if anything broke.
+        </p>
+    </section>
+
+    <!-- 02. Setup -->
+    <section class="case-section">
+        <h2 class="section-title"><span>02.</span>The setup</h2>
+        <div class="case-cards">
+            <div class="case-card">
+                <div class="case-card-label">Hardware</div>
+                <p>AMD Ryzen 5 2600, 15.5 GiB RAM, and four hard drives.</p>
+            </div>
+            <div class="case-card">
+                <div class="case-card-label">Storage</div>
+                <p>A ZFS pool that survives a full drive failure without losing data.</p>
+            </div>
+            <div class="case-card">
+                <div class="case-card-label">Streaming</div>
+                <p>Plex and Jellyfin serve the library to TVs, phones, and laptops.</p>
+            </div>
+            <div class="case-card">
+                <div class="case-card-label">Library</div>
+                <p>800+ movies, 900+ episodes, and 2,600+ songs.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- 03. Decisions -->
+    <section class="case-section">
+        <h2 class="section-title"><span>03.</span>Key decisions</h2>
+        <ul class="case-list">
+            <li>
+                <strong>TrueNAS SCALE + ZFS:</strong> ZFS checks data for corruption and repairs it
+                automatically. For a library I didn't want to rebuild, that mattered more than squeezing
+                out maximum disk space.
+            </li>
+            <li>
+                <strong>Plex and Jellyfin side by side:</strong> Plex has the most polished apps, and
+                Jellyfin is fully open-source and self-hosted. Running both means nothing depends on a
+                single service.
+            </li>
+            <li>
+                <strong>Reused older PC hardware:</strong> instead of buying a prebuilt NAS, I built the
+                server from an existing Ryzen 5 2600 machine. That kept costs down, gave me more
+                processing power than an entry-level NAS, and taught me the hardware side too.
+            </li>
+        </ul>
+    </section>
+
+    <!-- 04. Incident -->
+    <section class="case-section">
+        <h2 class="section-title"><span>04.</span>What broke</h2>
+        <p>
+            The real test came when one of the four drives started failing. Because the pool was set
+            up to survive a single drive failure, the server kept running and the library stayed
+            available while I worked on the fix.
+        </p>
+
+        <ol class="case-timeline">
+            <li>
+                <div class="case-timeline-step">Detected</div>
+                <p>The pool reported a drive with errors and went from healthy to degraded.</p>
+            </li>
+            <li>
+                <div class="case-timeline-step">Identified</div>
+                <p>I tracked down which physical disk was failing.</p>
+            </li>
+            <li>
+                <div class="case-timeline-step">Replaced</div>
+                <p>I swapped in a new drive while the library stayed online.</p>
+            </li>
+            <li>
+                <div class="case-timeline-step">Rebuilt</div>
+                <p>ZFS rebuilt the pool onto the new disk until it reported healthy again.</p>
+            </li>
+        </ol>
+
+        <aside class="case-callout">
+            <div class="case-callout-label">What I learned</div>
+            <p>
+                Redundancy isn't a backup. It buys you time, but only if you notice the problem and act
+                before a second drive fails. I now watch disk health and pool status much more closely.
+            </p>
+        </aside>
+    </section>
+
+    <!-- 05. Results -->
+    <section class="case-section">
+        <h2 class="section-title"><span>05.</span>Results</h2>
+        <div class="case-stats">
+            <div class="case-stat">
+                <div class="case-stat-value">2022</div>
+                <div class="case-stat-label">Running since</div>
+            </div>
+            <div class="case-stat">
+                <div class="case-stat-value">37.34&nbsp;TiB</div>
+                <div class="case-stat-label">Total storage</div>
+            </div>
+            <div class="case-stat">
+                <div class="case-stat-value">25+&nbsp;TiB</div>
+                <div class="case-stat-label">Free for growth</div>
+            </div>
+            <div class="case-stat">
+                <div class="case-stat-value">1</div>
+                <div class="case-stat-label">Drive failure survived</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 06. Next -->
+    <section class="case-section">
+        <h2 class="section-title"><span>06.</span>What's next</h2>
+        <p>
+            Off-site backups. ZFS protects against a single drive failure, but not against fire,
+            theft, or a second failure during a rebuild. Next I'm adding an off-site copy of the most
+            important data, so the library survives even if the whole server doesn't.
+        </p>
+    </section>
+
+    <div class="case-footer">
+        <a class="contact-cta" href="/#projects">← Back to projects</a>
+    </div>
+</main>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
