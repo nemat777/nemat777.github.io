@@ -26,26 +26,30 @@ and a self-hosted home automation server with a local LLM assistant ("Jarvis").
 
 ```
 .
-├── index.html            # Page content and structure
-├── 404.html              # Custom "page not found" page
-├── site.webmanifest      # App icon / theme settings
+├── index.html               # Page content and structure
+├── 404.html                 # Custom "page not found" page
+├── site.webmanifest         # App icon / theme settings
 ├── favicon.ico
-├── .nojekyll             # Serve as plain HTML (skip Jekyll)
-├── .gitignore            # Keeps IntelliJ and macOS files out of the repo
-└── assets/
-    ├── css/style.css     # All styles
-    ├── js/main.js        # Experience tabs, cursor light, uptime counters
-    ├── images/           # Profile photo and logo
-    ├── icons/            # Favicons and app icons
-    └── resume.pdf        # Downloadable résumé
-└── case-studies/
-    ├── biopsy-log.html   # Biopsy Log Case Study
-    └── dorinaserver.html # Home Server Log Case Study
+├── .nojekyll                # Serve as plain HTML (skip Jekyll)
+├── .gitignore               # Keeps IntelliJ and macOS files out of the repo
+├── assets/
+│   ├── css/
+│   │   ├── style.css        # Site-wide styles
+│   │   └── case-study.css   # Case study page styles
+│   ├── js/
+│   │   ├── main.js          # Experience tabs and cursor light
+│   │   └── case-study.js    # Scroll reveal, section highlighting, live stats
+│   ├── images/              # Profile photo and logo
+│   ├── icons/               # Favicons and app icons
+│   └── resume.pdf           # Downloadable résumé
+├── case-studies/
+│   ├── biopsy-log.html      # Biopsy Log Automation case study
+│   └── dorinaserver.html    # DorinaServer case study
 └── data/
-    └── dorina.json       # Serves to refresh live widget stats daily
-    
-
+    └── dorina.json          # Live server stats, updated daily by DorinaServer
 ```
+
+`data/dorina.json` is written automatically by a scheduled script on my home server. Don't edit it by hand.
 
 ## Running locally
 
