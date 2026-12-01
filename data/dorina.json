@@ -10,10 +10,10 @@
       "healthy": false,
       "fault_tolerance": 0,
       "disks": 1,
-      "used_tib": 12.41,
+      "used_tib": 12.47,
       "total_tib": 24.83,
-      "free_tib": 12.42,
-      "used_pct": 50.0
+      "free_tib": 12.36,
+      "used_pct": 50.2
     },
     "old_HDDs": {
       "status": "ONLINE",
@@ -26,12 +26,12 @@
       "used_pct": 32.7
     }
   },
-  "movies": 816,
-  "episodes": 8474,
+  "movies": 823,
+  "episodes": 8736,
   "songs": 1388,
-  "updated": "2026-11-30T19:48:41+00:00",
+  "updated": "2026-12-01T06:00:04+00:00",
   "jarvis": {
-    "version": "2026.11.2",
+    "version": "2026.11.3",
     "automations": 7,
     "automations_on": 0,
     "rooms": 12,
