@@ -4,6 +4,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <script>
+    // Show the logo intro once per visit; skip it when returning from another page
+    try {
+      if (sessionStorage.getItem("kn-intro-seen")) {
+        document.documentElement.classList.add("intro-seen");
+      } else {
+        sessionStorage.setItem("kn-intro-seen", "1");
+      }
+    } catch (e) {}
+  </script>
+  <style>.intro-seen #preloader { display: none !important; }</style>
   <title>Kian Nematollahi | Developer</title>
   <meta name="description" content="Kian Nematollahi — developer building Java and Python tools, clean web interfaces, and a self-hosted home lab.">
 

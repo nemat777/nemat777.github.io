@@ -5,129 +5,198 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>DorinaServer Case Study | Kian Nematollahi</title>
     <meta name="description" content="How I built and automated DorinaServer, a TrueNAS SCALE home lab media server.">
+    <script>
+        document.documentElement.classList.add("cs-js");
+        // Safety net: if the page script fails to load, show everything anyway
+        setTimeout(() => document.querySelectorAll(".cs-reveal").forEach((el) => el.classList.add("in")), 2500);
+    </script>
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/case-study.css">
 </head>
-<body>
-<main class="case-study">
-    <a class="case-back" href="../index.html#projects">← Back to projects</a>
+<body class="cs-body">
+<header class="cs-topbar">
+    <a class="cs-logo" href="../index.html" aria-label="Home">KN</a>
+    <a class="cs-back" href="../index.html#projects">← All projects</a>
+</header>
 
-    <header>
-        <div class="project-label">Case Study</div>
-        <h1>DorinaServer: a home lab media server that reports on itself</h1>
-        <p class="case-lede">
+<section class="cs-hero">
+    <div class="cs-hero-inner">
+        <div class="cs-eyebrow">Case Study · Home Lab</div>
+        <h1>DorinaServer: a media server that reports on itself</h1>
+        <p class="cs-lede">
             A TrueNAS SCALE server that streams my media library to every device in the house, plus a
-            small pipeline that publishes its live stats to this portfolio every day without exposing
+            small pipeline that publishes its live stats to this portfolio every day, without exposing
             my home network.
         </p>
-        <dl class="case-facts">
-            <div><dt>Role</dt><dd>Sole builder and admin</dd></div>
-            <div><dt>Timeline</dt><dd>2022 – Present</dd></div>
-            <div><dt>Hardware</dt><dd>Intel Core i5-4460 · 15.5 GiB RAM</dd></div>
-            <div><dt>Software</dt><dd>TrueNAS SCALE 25.10 · Plex</dd></div>
-        </dl>
-        <div class="project-tags">
+        <div class="cs-tags">
             <span>TrueNAS SCALE</span><span>ZFS</span><span>Plex</span><span>Python</span><span>GitHub API</span>
         </div>
-    </header>
+        <dl class="cs-facts">
+            <div><dt>Role</dt><dd>Sole builder and admin</dd></div>
+            <div><dt>Timeline</dt><dd>2022 – Present</dd></div>
+            <div><dt>Hardware</dt><dd>Intel Core i5-4460 · 15.5 GiB</dd></div>
+            <div><dt>Software</dt><dd>TrueNAS SCALE 25.10 · Plex</dd></div>
+        </dl>
+    </div>
+</section>
 
-    <section>
-        <h2 class="section-title"><span>01.</span>The goal</h2>
-        <p>
-            I wanted one place for the household's movies, TV, and music that streams to every device,
-            survives a disk failure, and that I fully understand from the hardware up. Running it every
-            day turned into my main way of learning storage, networking, and monitoring.
-        </p>
-    </section>
+<div class="cs-layout">
+    <nav class="cs-toc" aria-label="On this page">
+        <p>On this page</p>
+        <a href="#goal">The goal</a>
+        <a href="#setup">The setup</a>
+        <a href="#problem">The problem</a>
+        <a href="#solution">The solution</a>
+        <a href="#hurdles">Hurdles</a>
+        <a href="#resilience">Resilience</a>
+        <a href="#learned">What I learned</a>
+    </nav>
 
-    <section>
-        <h2 class="section-title"><span>02.</span>The setup</h2>
-        <ul>
-            <li><strong>Two ZFS pools.</strong> A 24 TB primary drive holds the main library, and an older
-                four-drive RAIDZ1 pool can lose any one disk without losing data.</li>
-            <li><strong>Plex</strong> serves 800+ movies, 8,000+ episodes, and 1,300+ songs across the house.</li>
-            <li><strong>Home Assistant</strong> runs on the same server and powers my home automation
-                hub (“Jarvis”).</li>
-        </ul>
-    </section>
+    <main class="cs-content">
+        <section class="cs-section cs-reveal" id="goal">
+            <span class="cs-num">01.</span>
+            <h2>The goal</h2>
+            <p>
+                I wanted one place for the household's movies, TV, and music that streams to every device,
+                survives a disk failure, and that I fully understand from the hardware up. Running it every
+                day became my main way of learning storage, networking, and monitoring.
+            </p>
+            <div class="cs-live" id="cs-live">
+                <div><b data-stat="movies">816</b><span>movies</span></div>
+                <div><b data-stat="episodes">8,474</b><span>TV episodes</span></div>
+                <div><b data-stat="songs">1,388</b><span>songs</span></div>
+                <div><b data-stat="uptime_days">42</b><span>days uptime</span></div>
+            </div>
+            <div class="cs-live-note" id="cs-live-note">Snapshot numbers</div>
+        </section>
 
-    <section>
-        <h2 class="section-title"><span>03.</span>The problem</h2>
-        <p>
-            My portfolio showed a hand-typed snapshot of the server. It went stale almost immediately:
-            the CPU, the TrueNAS version, the uptime, and the library counts were all out of date.
-            I wanted the card to show real numbers without me updating them by hand.
-        </p>
-        <p>
-            The obvious fix, letting the website query the server, meant opening my home network to the
-            internet. I didn't want to do that for a stats card.
-        </p>
-    </section>
+        <section class="cs-section cs-reveal" id="setup">
+            <span class="cs-num">02.</span>
+            <h2>The setup</h2>
+            <div class="cs-cards">
+                <div class="cs-card">
+                    <span class="cs-big">24 TB</span>
+                    <h3>Primary pool</h3>
+                    <p>A single large drive that holds the main media library.</p>
+                </div>
+                <div class="cs-card">
+                    <span class="cs-big">RAIDZ1</span>
+                    <h3>Redundant pool</h3>
+                    <p>Four drives that can lose any one disk without losing data.</p>
+                </div>
+                <div class="cs-card">
+                    <span class="cs-big">Plex</span>
+                    <h3>Streaming</h3>
+                    <p>Serves movies, TV, and music to every device in the house.</p>
+                </div>
+            </div>
+            <p>
+                The same server also runs <strong>Home Assistant</strong>, which powers my home automation
+                hub, “Jarvis.”
+            </p>
+        </section>
 
-    <section>
-        <h2 class="section-title"><span>04.</span>The solution: push, don't pull</h2>
-        <p>
-            Instead of the website reaching in, the server reaches out. Once a day, a scheduled Python
-            script on TrueNAS:
-        </p>
-        <ol>
-            <li>Reads system and pool info from TrueNAS.</li>
-            <li>Asks Plex for movie, episode, and song counts across all libraries.</li>
-            <li>Asks Home Assistant for automation, room, and device counts.</li>
-            <li>Commits the result as <code>data/dorina.json</code> to this site's GitHub repo.</li>
-        </ol>
-        <p>
-            GitHub Pages rebuilds the site, and the cards on the homepage read that file. Visitors
-            never touch my network, and the GitHub token can only edit this one repo.
-        </p>
-    </section>
+        <section class="cs-section cs-reveal" id="problem">
+            <span class="cs-num">03.</span>
+            <h2>The problem</h2>
+            <p>
+                My portfolio showed a hand-typed snapshot of the server, and it went stale almost
+                immediately. The CPU, the TrueNAS version, the uptime, and the library counts were all out
+                of date.
+            </p>
+            <p>
+                The obvious fix, letting the website query the server, meant opening my home network to the
+                internet. That wasn't worth it for a stats card.
+            </p>
+        </section>
 
-    <section>
-        <h2 class="section-title"><span>05.</span>Problems I hit along the way</h2>
-        <ul>
-            <li>
-                <strong>The TrueNAS web API rejected the script's HTTPS connections</strong> with a TLS
-                “unrecognized name” error, whether I used <code>localhost</code>, <code>127.0.0.1</code>,
-                or the LAN IP. Since the script runs on TrueNAS itself, I switched to
-                <code>midclt</code>, TrueNAS's local command-line client. It needs no HTTPS and no API
-                key, which also removed a credential I would have had to protect.
+        <section class="cs-section cs-reveal" id="solution">
+            <span class="cs-num">04.</span>
+            <h2>The solution: push, don't pull</h2>
+            <p>Instead of the website reaching in, the server reaches out once a day:</p>
+            <div class="cs-flow">
+                <div><strong>TrueNAS</strong>A scheduled job starts the script.</div>
+                <div><strong>Collect</strong>Python reads pool, Plex, and Home Assistant stats.</div>
+                <div><strong>Publish</strong>The script commits <code>dorina.json</code> to GitHub.</div>
+                <div><strong>Display</strong>GitHub Pages serves it, and the cards render it.</div>
+            </div>
+            <div class="cs-callout">
+                <span class="cs-callout-label">Why it matters</span>
+                Visitors never touch my network, and the GitHub token can only edit this one repo.
+            </div>
+        </section>
+
+        <section class="cs-section cs-reveal" id="hurdles">
+            <span class="cs-num">05.</span>
+            <h2>Hurdles along the way</h2>
+            <ul class="cs-list">
+                <li>
+                    <strong>The TrueNAS web API rejected the script's HTTPS connections</strong> with a TLS
+                    “unrecognized name” error, whether I used <code>localhost</code>, <code>127.0.0.1</code>,
+                    or the LAN IP. Since the script runs on TrueNAS itself, I switched to <code>midclt</code>,
+                    TrueNAS's local command-line client. It needs no HTTPS and no API key, which also removed
+                    a credential I'd have had to protect.
+                </li>
+            </ul>
+            <div class="cs-code">
+                <div class="cs-code-bar"><i></i><i></i><i></i><span>update_stats.py</span></div>
                 <pre><code>def midclt(method, *args):
+    # Ask TrueNAS directly via its local CLI (no HTTPS, no API key needed)
     out = subprocess.check_output(["midclt", "call", method, *[json.dumps(a) for a in args]])
     return json.loads(out)</code></pre>
-            </li>
-            <li>
-                <strong>TrueNAS's system folders are read-only.</strong> Creating the script in
-                <code>/opt</code> failed, so it lives on a ZFS dataset, where it survives reboots and
-                TrueNAS updates. It's scheduled through the TrueNAS UI rather than <code>crontab</code>,
-                which updates can wipe.
-            </li>
-            <li>
-                <strong>Raw size isn't usable space.</strong> A RAIDZ1 pool's raw size includes parity, so
-                my first version overstated capacity. Reading each pool's root dataset instead gives the
-                space you can actually use.
-            </li>
-        </ul>
-    </section>
+            </div>
+            <ul class="cs-list">
+                <li>
+                    <strong>TrueNAS's system folders are read-only.</strong> The script lives on a ZFS dataset
+                    instead, so it survives reboots and updates. It's scheduled through the TrueNAS UI rather
+                    than <code>crontab</code>, which updates can wipe.
+                </li>
+                <li>
+                    <strong>Raw size isn't usable space.</strong> A RAIDZ1 pool's raw size includes parity, so
+                    my first version overstated capacity. Reading each pool's root dataset gives the space you
+                    can actually use.
+                </li>
+            </ul>
+        </section>
 
-    <section>
-        <h2 class="section-title"><span>06.</span>Designed to fail gracefully</h2>
-        <ul>
-            <li>If the stats file can't load, each card keeps its last hardcoded snapshot instead of breaking.</li>
-            <li>If Home Assistant is down, the server stats still publish, and the Jarvis card shows the hub as unreachable.</li>
-            <li>Every card shows when its data was last updated, so stale numbers are obvious.</li>
-        </ul>
-    </section>
+        <section class="cs-section cs-reveal" id="resilience">
+            <span class="cs-num">06.</span>
+            <h2>Designed to fail gracefully</h2>
+            <div class="cs-cards">
+                <div class="cs-card">
+                    <h3>Stats file missing</h3>
+                    <p>Each card keeps its last snapshot instead of breaking.</p>
+                </div>
+                <div class="cs-card">
+                    <h3>Home Assistant down</h3>
+                    <p>Server stats still publish, and the Jarvis card shows the hub as unreachable.</p>
+                </div>
+                <div class="cs-card">
+                    <h3>Stale data</h3>
+                    <p>Every card shows when it last updated, so old numbers are obvious.</p>
+                </div>
+            </div>
+        </section>
 
-    <section>
-        <h2 class="section-title"><span>07.</span>What I learned</h2>
-        <ul>
-            <li><strong>Choose the architecture that avoids the risk.</strong> Pushing data out removed the need to expose anything.</li>
-            <li><strong>Use the platform's native tools.</strong> <code>midclt</code> was simpler and more reliable than fighting the web API.</li>
-            <li><strong>Live data keeps you honest.</strong> Automating the card showed me how far my hand-written numbers had drifted from reality.</li>
-        </ul>
-    </section>
+        <section class="cs-section cs-reveal" id="learned">
+            <span class="cs-num">07.</span>
+            <h2>What I learned</h2>
+            <ul class="cs-list">
+                <li><strong>Choose the architecture that avoids the risk.</strong> Pushing data out removed the need to expose anything.</li>
+                <li><strong>Use the platform's native tools.</strong> <code>midclt</code> was simpler and more reliable than fighting the web API.</li>
+                <li><strong>Live data keeps you honest.</strong> Automating the card showed me how far my hand-written numbers had drifted.</li>
+            </ul>
 
-    <a class="case-back" href="../index.html#projects">← Back to projects</a>
-</main>
+            <a class="cs-next" href="biopsy-log.html">
+                <small>Next case study →</small>
+                <strong>Biopsy Log Automation</strong>
+            </a>
+        </section>
+    </main>
+</div>
+
+<footer class="cs-footer">Designed &amp; built by Kian Nematollahi</footer>
+<script src="../assets/js/case-study.js"></script>
 </body>
 </html>

@@ -5,127 +5,189 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Biopsy Log Automation Case Study | Kian Nematollahi</title>
     <meta name="description" content="A Google Apps Script that automates a dermatology clinic's biopsy tracking spreadsheet.">
+    <script>
+        document.documentElement.classList.add("cs-js");
+        // Safety net: if the page script fails to load, show everything anyway
+        setTimeout(() => document.querySelectorAll(".cs-reveal").forEach((el) => el.classList.add("in")), 2500);
+    </script>
     <link rel="icon" href="../favicon.ico" sizes="any">
     <link rel="stylesheet" href="../assets/css/style.css">
+    <link rel="stylesheet" href="../assets/css/case-study.css">
 </head>
-<body>
-<main class="case-study">
-    <a class="case-back" href="../index.html#projects">← Back to projects</a>
+<body class="cs-body">
+<header class="cs-topbar">
+    <a class="cs-logo" href="../index.html" aria-label="Home">KN</a>
+    <a class="cs-back" href="../index.html#projects">← All projects</a>
+</header>
 
-    <header>
-        <div class="project-label">Case Study</div>
-        <h1>Biopsy Log Automation: making sure no result falls through the cracks</h1>
-        <p class="case-lede">
+<section class="cs-hero">
+    <div class="cs-hero-inner">
+        <div class="cs-eyebrow">Case Study · Healthcare Tooling</div>
+        <h1>Biopsy Log Automation: no result falls through the cracks</h1>
+        <p class="cs-lede">
             A Google Apps Script that reads each pathology result in a dermatology clinic's biopsy log,
             color-codes it by diagnosis, closes finished cases, and builds daily work queues for staff.
         </p>
-        <dl class="case-facts">
-            <div><dt>Where</dt><dd>Reserve Dermatology and Aesthetics</dd></div>
-            <div><dt>Role</dt><dd>Designed and built it</dd></div>
-            <div><dt>Users</dt><dd>Clinic staff</dd></div>
-            <div><dt>Links</dt><dd><a href="https://github.com/nemat777/spreadsheet-cleanup-tool" target="_blank" rel="noreferrer">GitHub</a></dd></div>
-        </dl>
-        <div class="project-tags">
+        <div class="cs-tags">
             <span>Google Apps Script</span><span>JavaScript</span><span>Google Sheets</span><span>Regex</span>
         </div>
-    </header>
+        <dl class="cs-facts">
+            <div><dt>Where</dt><dd>Reserve Dermatology</dd></div>
+            <div><dt>Role</dt><dd>Designed and built it</dd></div>
+            <div><dt>Users</dt><dd>Clinic staff</dd></div>
+            <div><dt>Code</dt><dd><a href="https://github.com/nemat777/spreadsheet-cleanup-tool" target="_blank" rel="noreferrer">View on GitHub ↗</a></dd></div>
+        </dl>
+    </div>
+</section>
 
-    <section>
-        <h2 class="section-title"><span>01.</span>The problem</h2>
-        <p>
-            The clinic tracked every biopsy in a shared Google Sheet. For each row, staff had to read the
-            pathology result, color it by diagnosis, decide whether the case was closed, and work out by
-            hand which patients were overdue for a follow-up letter. It was slow, and it was easy to miss
-            a case.
-        </p>
-    </section>
+<div class="cs-layout">
+    <nav class="cs-toc" aria-label="On this page">
+        <p>On this page</p>
+        <a href="#problem">The problem</a>
+        <a href="#what">What it does</a>
+        <a href="#decision">Key decision</a>
+        <a href="#bugs">Bugs</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#learned">What I learned</a>
+    </nav>
 
-    <section>
-        <h2 class="section-title"><span>02.</span>What it does</h2>
-        <p><strong>Classifies every result and colors the row:</strong></p>
-        <table class="case-table">
-            <thead><tr><th>Color</th><th>Category</th><th>Examples</th></tr></thead>
-            <tbody>
-            <tr><td>Red</td><td>Melanoma</td><td>Melanoma in situ, lentigo maligna</td></tr>
-            <tr><td>Yellow</td><td>Non-melanoma skin cancer</td><td>Basal cell carcinoma, SCC, keratoacanthoma</td></tr>
-            <tr><td>Magenta</td><td>Dysplastic / atypical nevus</td><td>Dysplastic nevus, moderate atypia</td></tr>
-            <tr><td>White</td><td>Benign</td><td>Seborrheic keratosis, solar lentigo, benign nevus</td></tr>
-            </tbody>
-        </table>
-        <p><strong>Closes cases automatically</strong> when treatment is recorded, or when a benign
-            result has been communicated. It never overwrites a case someone already closed.</p>
-        <p><strong>Builds three work queues</strong> as separate sheets:</p>
-        <ul>
-            <li><strong>Check if closed out:</strong> open cases that have a result or notification. Edits made here sync back to the main log.</li>
-            <li><strong>Need letters / follow-up:</strong> untreated cases past their deadline: 28 days for melanoma, 42 for basal or squamous cell carcinoma, and 56 for dysplastic nevus.</li>
-            <li><strong>Need results:</strong> biopsies still waiting on a pathology report.</li>
-        </ul>
-        <p>It runs live whenever staff edit the Results, Notified, or Treated columns, and there's a menu for manual runs.</p>
-    </section>
+    <main class="cs-content">
+        <section class="cs-section cs-reveal" id="problem">
+            <span class="cs-num">01.</span>
+            <h2>The problem</h2>
+            <p>
+                The clinic tracked every biopsy in a shared Google Sheet. For each row, staff had to read the
+                pathology result, color it by diagnosis, decide whether the case was closed, and work out by
+                hand which patients were overdue for a follow-up letter. It was slow, and it was easy to miss
+                a case.
+            </p>
+        </section>
 
-    <section>
-        <h2 class="section-title"><span>03.</span>The key decision: a cancer diagnosis always wins</h2>
-        <p>
-            Pathology reports mix diagnoses with reassuring phrases like “margins negative.” My first
-            version checked benign phrases before cancer terms, so a report like
-            “basal cell carcinoma, margins negative” could be marked benign and closed automatically.
-        </p>
-        <p>I reordered the classifier so malignant terms are always checked first:</p>
-        <ol>
-            <li>Melanoma terms → red</li>
-            <li>Basal or squamous cell carcinoma terms → yellow</li>
-            <li>Dysplastic or atypical nevus terms → magenta</li>
-            <li>Benign terms → white</li>
-            <li>Graded atypia with no benign diagnosis → magenta</li>
-            <li>Anything else → white</li>
-        </ol>
-        <p>
-            Now a mistake produces an extra row for a person to review, never a missed cancer. It also
-            avoids false alarms: “solar lentigo” stays white instead of matching “lentigo maligna.”
-            Phrases like “negative for melanoma” are flagged for a person to review instead of being
-            treated as benign.
-        </p>
-    </section>
+        <section class="cs-section cs-reveal" id="what">
+            <span class="cs-num">02.</span>
+            <h2>What it does</h2>
+            <p><strong>It classifies every result and colors the row:</strong></p>
+            <table class="cs-table">
+                <thead><tr><th>Color</th><th>Category</th><th>Examples</th></tr></thead>
+                <tbody>
+                <tr><td><span class="cs-swatch" style="--sw:#ff6b6b">Red</span></td><td>Melanoma</td><td>Melanoma in situ, lentigo maligna</td></tr>
+                <tr><td><span class="cs-swatch" style="--sw:#ffd166">Yellow</span></td><td>Non-melanoma skin cancer</td><td>Basal cell carcinoma, SCC, keratoacanthoma</td></tr>
+                <tr><td><span class="cs-swatch" style="--sw:#ff6ad5">Magenta</span></td><td>Dysplastic / atypical nevus</td><td>Dysplastic nevus, moderate atypia</td></tr>
+                <tr><td><span class="cs-swatch" style="--sw:#e6f1ff">White</span></td><td>Benign</td><td>Seborrheic keratosis, solar lentigo</td></tr>
+                </tbody>
+            </table>
+            <p>
+                <strong>It closes cases automatically</strong> when treatment is recorded, or when a benign
+                result has been communicated. It never overwrites a case someone already closed.
+            </p>
+            <p><strong>It builds three work queues as separate sheets:</strong></p>
+            <div class="cs-cards">
+                <div class="cs-card">
+                    <h3>Check if closed out</h3>
+                    <p>Open cases that have a result or notification. Edits made here sync back to the main log.</p>
+                </div>
+                <div class="cs-card">
+                    <h3>Need letters / follow-up</h3>
+                    <p>Untreated cases that are past their follow-up deadline.</p>
+                </div>
+                <div class="cs-card">
+                    <h3>Need results</h3>
+                    <p>Biopsies still waiting on a pathology report.</p>
+                </div>
+            </div>
+            <p><strong>Follow-up deadlines by diagnosis:</strong></p>
+            <div class="cs-cards">
+                <div class="cs-card"><span class="cs-big">28 days</span><p>Melanoma</p></div>
+                <div class="cs-card"><span class="cs-big">42 days</span><p>Basal or squamous cell carcinoma</p></div>
+                <div class="cs-card"><span class="cs-big">56 days</span><p>Dysplastic nevus</p></div>
+            </div>
+            <p>It runs live whenever staff edit the Results, Notified, or Treated columns, and there's also a menu for manual runs.</p>
+        </section>
 
-    <section>
-        <h2 class="section-title"><span>04.</span>Bugs worth learning from</h2>
-        <ul>
-            <li><strong>Regex word boundaries.</strong> Patterns like <code>\b scc \b</code> look strict, but
-                <code>\b</code> needs a letter next to the space, so terms at the very start or end of a
-                result never matched. Normalizing the text (lowercase, punctuation removed, padded with
-                spaces) made matching simpler and correct.</li>
-            <li><strong>Overlapping runs.</strong> Several staff editing at once could start overlapping
-                runs. My first fix, a “running” flag, could get stuck after a timeout and silently stop the
-                script. A document lock (<code>LockService</code>) solved it cleanly.</li>
-        </ul>
-    </section>
+        <section class="cs-section cs-reveal" id="decision">
+            <span class="cs-num">03.</span>
+            <h2>The key decision: a cancer diagnosis always wins</h2>
+            <p>
+                Pathology reports mix diagnoses with reassuring phrases like “margins negative.” My first
+                version checked benign phrases before cancer terms, so a report like “basal cell carcinoma,
+                margins negative” could be marked benign and closed automatically.
+            </p>
+            <p>I reordered the classifier so malignant terms are always checked first:</p>
+            <ol class="cs-steps">
+                <li style="--sw:#ff6b6b">Melanoma terms → red</li>
+                <li style="--sw:#ffd166">Basal or squamous cell carcinoma terms → yellow</li>
+                <li style="--sw:#ff6ad5">Dysplastic or atypical nevus terms → magenta</li>
+                <li style="--sw:#e6f1ff">Benign terms → white</li>
+                <li style="--sw:#ff6ad5">Graded atypia with no benign diagnosis → magenta</li>
+                <li>Anything else → white</li>
+            </ol>
+            <div class="cs-callout">
+                <span class="cs-callout-label">The result</span>
+                A mistake now produces an extra row for a person to review, never a missed cancer.
+            </div>
+            <p>
+                The order also avoids false alarms: “solar lentigo” stays white instead of matching
+                “lentigo maligna.” Phrases like “negative for melanoma” are flagged for a person to review
+                instead of being treated as benign.
+            </p>
+        </section>
 
-    <section>
-        <h2 class="section-title"><span>05.</span>Privacy</h2>
-        <p>
-            The script holds only logic and sheet structure, with no patient data. That's what makes it
-            safe to share publicly. The sample data in the repo is fictional.
-        </p>
-    </section>
+        <section class="cs-section cs-reveal" id="bugs">
+            <span class="cs-num">04.</span>
+            <h2>Bugs worth learning from</h2>
+            <div class="cs-cards">
+                <div class="cs-card">
+                    <h3>Regex word boundaries</h3>
+                    <p>
+                        Patterns like <code>\b scc \b</code> look strict, but <code>\b</code> needs a letter next
+                        to the space, so terms at the start or end of a result never matched. Normalizing the
+                        text (lowercase, no punctuation, padded with spaces) made matching simple and correct.
+                    </p>
+                </div>
+                <div class="cs-card">
+                    <h3>Overlapping runs</h3>
+                    <p>
+                        Several staff editing at once could start overlapping runs. A “running” flag could get
+                        stuck after a timeout and silently stop the script. A document lock
+                        (<code>LockService</code>) solved it cleanly.
+                    </p>
+                </div>
+            </div>
+        </section>
 
-    <section>
-        <h2 class="section-title"><span>06.</span>What I learned</h2>
-        <ul>
-            <li><strong>In healthcare tools, rule order is a safety decision.</strong></li>
-            <li><strong>Test the edge cases, not just the happy path.</strong> A small table of tricky result phrases caught bugs that everyday use hadn't.</li>
-            <li><strong>Build for the people using it.</strong> Staff work from the queue sheets, not the code, so edits there sync back automatically.</li>
-        </ul>
-    </section>
+        <section class="cs-section cs-reveal" id="privacy">
+            <span class="cs-num">05.</span>
+            <h2>Privacy</h2>
+            <div class="cs-callout">
+                <span class="cs-callout-label">No patient data in the code</span>
+                The script holds only logic and sheet structure, which is what makes it safe to share publicly.
+                The sample data in the repo is fictional.
+            </div>
+        </section>
 
-    <section>
-        <h2 class="section-title"><span>07.</span>Known limitations</h2>
-        <ul>
-            <li>Classification is keyword-based, so new or unusual wording should be reviewed by a person.</li>
-            <li>Google's edit triggers have a 30-second limit, so very large logs may need the manual run.</li>
-        </ul>
-    </section>
+        <section class="cs-section cs-reveal" id="learned">
+            <span class="cs-num">06.</span>
+            <h2>What I learned</h2>
+            <ul class="cs-list">
+                <li><strong>In healthcare tools, rule order is a safety decision.</strong></li>
+                <li><strong>Test the edge cases, not just the happy path.</strong> A small table of tricky result phrases caught bugs that everyday use hadn't.</li>
+                <li><strong>Build for the people using it.</strong> Staff work from the queue sheets, not the code, so edits there sync back automatically.</li>
+            </ul>
+            <p>
+                <strong>Known limitations:</strong> classification is keyword-based, so new or unusual wording
+                should still get a person's review. Google's edit triggers also have a 30-second limit, so
+                very large logs may need the manual run.
+            </p>
 
-    <a class="case-back" href="../index.html#projects">← Back to projects</a>
-</main>
+            <a class="cs-next" href="dorinaserver.html">
+                <small>Next case study →</small>
+                <strong>DorinaServer: a media server that reports on itself</strong>
+            </a>
+        </section>
+    </main>
+</div>
+
+<footer class="cs-footer">Designed &amp; built by Kian Nematollahi</footer>
+<script src="../assets/js/case-study.js"></script>
 </body>
 </html>
