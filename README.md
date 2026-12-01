@@ -38,6 +38,13 @@ and a self-hosted home automation server with a local LLM assistant ("Jarvis").
     ├── images/           # Profile photo and logo
     ├── icons/            # Favicons and app icons
     └── resume.pdf        # Downloadable résumé
+└── case-studies/
+    ├── biopsy-log.html   # Biopsy Log Case Study
+    └── dorinaserver.html # Home Server Log Case Study
+└── data/
+    └── dorina.json       # Serves to refresh live widget stats daily
+    
+
 ```
 
 ## Running locally
