@@ -1,7 +1,7 @@
 {
   "hostname": "Dorina-Server",
   "version": "25.10.8",
-  "uptime_days": 5,
+  "uptime_days": 6,
   "cpu": "Intel Core i5-4460",
   "ram_gib": 15.5,
   "pools": {
@@ -10,10 +10,10 @@
       "healthy": true,
       "fault_tolerance": 0,
       "disks": 1,
-      "used_tib": 12.64,
+      "used_tib": 12.71,
       "total_tib": 24.81,
-      "free_tib": 12.17,
-      "used_pct": 50.9
+      "free_tib": 12.1,
+      "used_pct": 51.2
     },
     "old_HDDs": {
       "status": "ONLINE",
@@ -26,16 +26,16 @@
       "used_pct": 32.7
     }
   },
-  "movies": 823,
+  "movies": 855,
   "episodes": 9242,
   "songs": 1447,
-  "updated": "2026-12-08T06:00:03+00:00",
+  "updated": "2026-12-09T06:00:04+00:00",
   "jarvis": {
     "version": "2026.11.3",
     "automations": 7,
     "automations_on": 0,
     "rooms": 12,
     "devices": 48,
-    "uptime_days": 5
+    "uptime_days": 6
   }
 }
