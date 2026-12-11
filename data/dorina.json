@@ -1,7 +1,7 @@
 {
   "hostname": "Dorina-Server",
   "version": "25.10.8",
-  "uptime_days": 7,
+  "uptime_days": 8,
   "cpu": "Intel Core i5-4460",
   "ram_gib": 15.5,
   "pools": {
@@ -27,15 +27,15 @@
     }
   },
   "movies": 855,
-  "episodes": 9243,
+  "episodes": 9244,
   "songs": 1447,
-  "updated": "2026-12-10T06:00:03+00:00",
+  "updated": "2026-12-11T06:00:04+00:00",
   "jarvis": {
     "version": "2026.11.3",
     "automations": 7,
     "automations_on": 0,
     "rooms": 12,
     "devices": 48,
-    "uptime_days": 7
+    "uptime_days": 8
   }
 }
